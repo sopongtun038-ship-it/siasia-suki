@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>SiaSia Sponsor 💜</title>
+
+<style>
+body{
+  font-family:"Comic Sans MS","Segoe UI",sans-serif;
+  background:linear-gradient(270deg,#1b0033,#3a0066,#7b2cbf,#ff4d9d);
+  background-size:600% 600%;
+  animation:bgMove 12s ease infinite;
+  height:100vh;
+  margin:0;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  background:#fff;
+  border-radius:30px;
+  padding:30px;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+  position:relative;
+}
+
+h1{color:#7b2cbf;font-size:24px}
+.name{color:#ff4d9d;display:inline-block}
+
+.bounce{animation:bounce .6s ease}
+@keyframes bounce{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.4) rotate(-6deg)}
+  60%{transform:scale(.95) rotate(6deg)}
+  100%{transform:scale(1)}
+}
+
+.btn{
+  background:linear-gradient(135deg,#9d4edd,#ff4d9d);
+  color:#fff;
+  border:none;
+  padding:15px 30px;
+  border-radius:40px;
+  font-size:17px;
+  cursor:pointer;
+}
+
+.qr{display:none;margin-top:20px}
+.qr img{width:200px;border-radius:15px}
+
+/* 💓 หัวใจแตก */
+.burst{
+  position:absolute;
+  pointer-events:none;
+  animation:burst .9s ease-out forwards;
+  font-size:22px;
+}
+@keyframes burst{
+  from{transform:translate(0,0) scale(1);opacity:1}
+  to{transform:translate(var(--x),var(--y)) scale(.5);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>💜 ถึง <span class="name">เซียๆ</span> 💜</h1>
+
+  <p>
+    <span class="name">เซียๆ</span> คือคนพิเศษที่ถูกเลือก 🍲<br>
+    สนับสนุนสุกี้ตี๋น้อยให้เค้าหน่อยได้ไหม 🥺💞
+  </p>
+
+  <button class="btn" onclick="showQR()">เซียๆ กดเลย 💸</button>
+
+  <div class="qr" id="qrBox">
+    <p>📱 <span class="name">เซียๆ</span> สแกนพร้อมเพย์</p>
+    <img src="https://promptpay.io/0649247719/300">
+    <p>064-924-7719</p>
+  </div>
+</div>
+
+<script>
+const nameEls=document.querySelectorAll(".name");
+const card=document.getElementById("card");
+
+function playSound(){
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(700,ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(350,ctx.currentTime+.45);
+  gain.gain.setValueAtTime(.001,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.35,ctx.currentTime+.05);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+.55);
+}
+
+function bounceName(){
+  nameEls.forEach(el=>{
+    el.classList.remove("bounce");
+    void el.offsetWidth;
+    el.classList.add("bounce");
+  });
+}
+
+function heartBurst(){
+  for(let i=0;i<14;i++){
+    const h=document.createElement("div");
+    h.className="burst";
+    h.innerText="💜";
+    h.style.left="50%";
+    h.style.top="45%";
+    h.style.setProperty("--x",(Math.random()*240-120)+"px");
+    h.style.setProperty("--y",(Math.random()*240-120)+"px");
+    card.appendChild(h);
+    setTimeout(()=>h.remove(),900);
+  }
+}
+
+function showQR(){
+  bounceName();
+  playSound();
+  heartBurst();
+  document.getElementById("qrBox").style.display="block";
+}
+</script>
+
+</body>
+</html>
